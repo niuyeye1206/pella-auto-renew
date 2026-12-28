@@ -23,14 +23,20 @@ jobs:
         run: |
           pip install pyppeteer requests pysocks
 
+      - name: ⚙ 设置代理 (sing-box)
+        env:
+          UK_PROXY: ${{ secrets.UK_PROXY }}
+        run: |
+          python3 proxy_step.py
+
       - name: 🚀 运行续期脚本
         env:
           PELLA_EMAIL: ${{ secrets.PELLA_EMAIL }}
           PELLA_PASSWORD: ${{ secrets.PELLA_PASSWORD }}
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
-          HTTPS_PROXY: ${{ secrets.UK_PROXY }}
-          HTTP_PROXY: ${{ secrets.UK_PROXY }}
+          HTTPS_PROXY: http://127.0.0.1:1080
+          HTTP_PROXY: http://127.0.0.1:1080
         run: |
           python3 pella_renew.py
 
