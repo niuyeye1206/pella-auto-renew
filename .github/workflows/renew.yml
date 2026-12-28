@@ -37,6 +37,7 @@ jobs:
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
           HTTPS_PROXY: http://127.0.0.1:1080
           HTTP_PROXY: http://127.0.0.1:1080
+          NO_PROXY: 127.0.0.1,localhost
         run: |
           python3 pella_renew.py
 
