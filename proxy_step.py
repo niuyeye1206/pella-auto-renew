@@ -8,4 +8,4 @@ import glob, shutil
 shutil.copy(glob.glob('sing-box-*/sing-box')[0],'sing-box'); os.chmod('sing-box',0o755)
 subprocess.Popen(['./sing-box','run','-c','sb.json'],stdout=open('sb.log','w'),stderr=subprocess.STDOUT)
 import time; time.sleep(3)
-print(urllib.request.build_opener(urllib.request.ProxyHandler({'http':'http://127.0.0.1:1080','https':'http://127.0.0.1:1080'})).open('https://api.ip.sb/ip',timeout=15).read().decode())
+print(urllib.request.build_opener(urllib.request.ProxyHandler({'http':'http://127.0.0.1:1080','https':'http://127.0.0.1:1080'})).open('https://ipinfo.io/ip',timeout=15).read().decode())
