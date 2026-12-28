@@ -21,7 +21,7 @@ jobs:
 
       - name: 🛠️ 安装依赖
         run: |
-          pip install pyppeteer requests
+          pip install pyppeteer requests pysocks
 
       - name: 🚀 运行续期脚本
         env:
@@ -29,6 +29,8 @@ jobs:
           PELLA_PASSWORD: ${{ secrets.PELLA_PASSWORD }}
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          HTTPS_PROXY: ${{ secrets.UK_PROXY }}
+          HTTP_PROXY: ${{ secrets.UK_PROXY }}
         run: |
           python3 pella_renew.py
 

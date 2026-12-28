@@ -168,6 +168,7 @@ async def main():
             "--disable-dev-shm-usage",
             "--disable-gpu",
             "--window-size=1280,900",
+            f"--proxy-server={os.environ.get('HTTPS_PROXY','')}",
         ],
     )
     page = await browser.newPage()
